@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>国語 5-1 テスト勉強</title>
+  <link rel="stylesheet" href="study-app.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="site-header compact-header">
+      <div class="hero">
+        <a class="back-link" href="index.html">一覧へ戻る</a>
+        <span class="eyebrow">国語 5-1</span>
+        <div>
+          <h1>国語テスト勉強</h1>
+          <p>単元を選んで、1問ずつ確認します。間違えた問題だけの復習もできます。</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="kokugo-app">
+      <div class="tabs study-tabs" id="studyTabs">
+        <button class="tab-btn active" type="button" data-study-tab="text-summary">テキスト要点</button>
+        <button class="tab-btn" type="button" data-study-tab="text-flash">テキスト暗記カード</button>
+        <button class="tab-btn" type="button" data-study-tab="exercise-summary">演習要点</button>
+        <button class="tab-btn" type="button" data-study-tab="exercise-flash">演習暗記カード</button>
+        <button class="tab-btn" type="button" data-study-tab="quiz">確認クイズ</button>
+      </div>
+
+      <section class="card study-panel" data-study-panel="text-summary">
+        <div class="card-head">
+          <div>
+            <h2>まず読む</h2>
+            <p>テキスト範囲の要点を短く確認します。</p>
+          </div>
+          <span class="pill" id="textPointCount"></span>
+        </div>
+        <div class="point-list" id="textSummaryPoints"></div>
+        <div class="row study-actions">
+          <button class="action" type="button" data-study-tab="text-flash">暗記カードへ</button>
+          <button class="sub" type="button" data-study-tab="quiz">確認クイズへ</button>
+        </div>
+      </section>
+
+      <section class="card study-panel hidden" data-study-panel="text-flash">
+        <div class="card-head">
+          <div>
+            <h2>テキスト暗記カード</h2>
+            <p>意味や使い方をすばやく確認できます。</p>
+          </div>
+          <span class="pill" id="textFlashCount"></span>
+        </div>
+        <div class="flash-grid" id="textFlashGrid"></div>
+      </section>
+
+      <section class="card study-panel hidden" data-study-panel="exercise-summary">
+        <div class="card-head">
+          <div>
+            <h2>演習要点</h2>
+            <p>演習で間違えやすいところを確認します。</p>
+          </div>
+          <span class="pill" id="exercisePointCount"></span>
+        </div>
+        <div class="point-list" id="exerciseSummaryPoints"></div>
+        <div class="row study-actions">
+          <button class="action" type="button" data-study-tab="exercise-flash">演習カードへ</button>
+          <button class="sub" type="button" data-study-tab="quiz">確認クイズへ</button>
+        </div>
+      </section>
+
+      <section class="card study-panel hidden" data-study-panel="exercise-flash">
+        <div class="card-head">
+          <div>
+            <h2>演習暗記カード</h2>
+            <p>答え方の型や注意点を確認できます。</p>
+          </div>
+          <span class="pill" id="exerciseFlashCount"></span>
+        </div>
+        <div class="flash-grid" id="exerciseFlashGrid"></div>
+      </section>
+
+      <section class="card hidden" id="unitScreen" data-study-panel="quiz">
+        <div class="card-head">
+          <div>
+            <h2>単元を選ぶ</h2>
+            <p id="historySummary">学習履歴を読み込み中です。</p>
+          </div>
+          <button class="sub" type="button" id="resetHistory">履歴を消す</button>
+        </div>
+        <div class="unit-grid" id="unitGrid"></div>
+      </section>
+
+      <section class="card quiz-card hidden" id="quizScreen">
+        <div class="quiz-head">
+          <button class="sub" type="button" id="backToUnits">単元へ戻る</button>
+          <span class="progress" id="quizProgress"></span>
+        </div>
+        <div class="lesson-badge" id="quizUnit"></div>
+        <div class="question" id="quizQuestion"></div>
+        <div class="choices" id="answerArea"></div>
+        <div class="result" id="feedback"></div>
+        <div class="row">
+          <button class="action" type="button" id="checkAnswer">答え合わせ</button>
+          <button class="action hidden" type="button" id="nextQuestion">次へ</button>
+        </div>
+      </section>
+
+      <section class="card empty-state hidden" id="resultScreen">
+        <span class="pill">結果</span>
+        <h2 id="scoreTitle"></h2>
+        <p id="scoreMessage"></p>
+        <div class="summary-list" id="wrongList"></div>
+        <div class="row">
+          <button class="action" type="button" id="retryWrong">間違えた問題だけもう一度</button>
+          <button class="sub" type="button" id="restartUnit">同じ単元をもう一度</button>
+          <button class="sub" type="button" id="finishToUnits">単元へ戻る</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="kokugo-5-1.js"></script>
+</body>
+</html>

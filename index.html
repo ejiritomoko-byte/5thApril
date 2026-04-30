@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5年生 学習アプリ一覧</title>
+  <link rel="stylesheet" href="study-app.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="site-header">
+      <div class="hero">
+        <span class="eyebrow">Neocities用 静的アプリ</span>
+        <div>
+          <h1>5年生 学習アプリ一覧</h1>
+          <p>テキストで確認して、演習で定着をチェックできます。5-1から始めて、5-2・5-3も同じ形で追加できます。</p>
+        </div>
+        <nav class="hero-meta" aria-label="すぐ開く">
+          <a class="hero-chip" href="kokugo-5-1.html">国語 5-1</a>
+          <a class="hero-chip" href="sansu-5-1.html">算数 5-1</a>
+          <a class="hero-chip" href="rika-5-1.html">理科 5-1</a>
+          <a class="hero-chip" href="shakai-5-1.html">社会 5-1</a>
+          <a class="hero-chip" href="lesson.html?id=5-1-text">5-1 テキスト</a>
+          <a class="hero-chip" href="lesson.html?id=5-1-practice">5-1 演習</a>
+          <span class="hero-chip muted-chip">5-2 準備中</span>
+          <span class="hero-chip muted-chip">5-3 準備中</span>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="card intro-card">
+        <div class="card-head">
+          <div>
+            <h2>学習メニュー</h2>
+            <p>今使える教材と、これから追加する予定の教材をまとめています。</p>
+          </div>
+          <span class="pill" id="readyCount">6 apps</span>
+        </div>
+        <div class="toolbar" aria-label="表示切り替え">
+          <button class="filter-btn active" type="button" data-filter="all">すべて</button>
+          <button class="filter-btn" type="button" data-filter="ready">使用中</button>
+          <button class="filter-btn" type="button" data-filter="soon">準備中</button>
+        </div>
+      </section>
+
+      <div class="range-stack" id="rangeStack"></div>
+    </main>
+
+    <footer>Neocitiesでは、このフォルダ内のHTML・CSS・JSをそのままアップロードして使えます。</footer>
+  </div>
+
+  <script src="content-data.js"></script>
+  <script src="study-app.js"></script>
+</body>
+</html>
